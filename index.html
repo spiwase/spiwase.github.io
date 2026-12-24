@@ -5,126 +5,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sinuosa — A little world</title>
-
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --espresso: #3E2723;
+  --petal: #F4C9D6;
+  --ivory: #F5F0E6;
+  --soft: #E9DED4;
 }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #faf7f4;
-  color: #655a69;
-  font-family: Georgia, serif;
+  background: var(--ivory);
+  color: var(--espresso);
+  font-family: Arial, sans-serif;
 }
 
 header {
-  text-align: center;
-  padding: 65px 20px 35px;
+  background: var(--espresso);
+  color: var(--ivory);
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.spiral {
-  color: #a995bd;
-  font-size: 35px;
-}
-
-h1 {
-  font-size: 58px;
-  font-weight: normal;
+.logo {
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-style: italic;
-  margin: 12px 0;
-  color: #89759e;
+  color: var(--petal);
+  text-decoration: none;
 }
 
-.subtitle {
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
+.logo span { font-style: normal; }
 
 nav {
   display: flex;
-  justify-content: center;
+  gap: 22px;
   flex-wrap: wrap;
-  gap: 25px;
-  padding: 20px;
-  border-top: 1px solid #e8dfe9;
-  border-bottom: 1px solid #e8dfe9;
 }
 
 nav a {
-  color: #796b80;
+  color: var(--ivory);
   text-decoration: none;
   font-size: 13px;
 }
 
-.intro {
+nav a:hover { color: var(--petal); }
+
+.hero {
   text-align: center;
-  padding: 65px 20px;
-  max-width: 650px;
-  margin: auto;
+  padding: 85px 20px 70px;
 }
 
-.intro h2 {
+.hero .symbol {
+  font-size: 35px;
+  color: #A66F7D;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 15px 0;
   font-weight: normal;
-  font-style: italic;
-  font-size: 27px;
+  color: var(--espresso);
 }
 
-.intro p {
-  line-height: 1.9;
-  font-size: 15px;
+.hero p {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.hero .welcome {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0;
+  margin-top: 30px;
+}
+
+.section-title {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  margin: 20px 0 35px;
 }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  max-width: 750px;
+  max-width: 1050px;
   margin: auto;
-  padding: 20px;
+  padding: 0 25px 70px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
 }
 
 .card {
-  background: #f0e9f2;
-  border: 1px solid #e5dce9;
-  padding: 35px 15px;
-  text-align: center;
-  border-radius: 5px;
+  grid-column: span 2;
+  min-height: 210px;
+  padding: 27px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .25s;
 }
 
-.card:nth-child(even) {
-  background: #f4ece8;
+.card:hover { transform: translateY(-5px); }
+
+.card:nth-child(1),
+.card:nth-child(5) {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.card:nth-child(2),
+.card:nth-child(4) {
+  background: var(--petal);
+}
+
+.card:nth-child(4) { grid-column: 2 / span 2; }
+
+.card:nth-child(5) { grid-column: 4 / span 2; }
+
+.card .icon {
+  font-size: 27px;
 }
 
 .card h3 {
-  font-size: 21px;
-  font-weight: normal;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 22px 0 8px;
 }
 
 .card p {
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card .arrow {
+  text-align: right;
+  font-size: 23px;
 }
 
 footer {
+  background: var(--espresso);
+  color: var(--ivory);
   text-align: center;
-  padding: 55px 20px;
-  font-size: 12px;
-  color: #a394a5;
+  padding: 30px 20px;
+  font-size: 13px;
 }
 
-@media(max-width: 480px) {
-  h1 {
-    font-size: 46px;
+footer span { color: var(--petal); }
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
   }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero { padding: 65px 15px; }
+
+  .hero p { letter-spacing: 1.5px; }
 
   .cards {
-    gap: 10px;
+    grid-template-columns: 1fr;
+    padding: 0 18px 45px;
   }
 
-  .card {
-    padding: 25px 10px;
+  .card,
+  .card:nth-child(4),
+  .card:nth-child(5) {
+    grid-column: auto;
+    min-height: 175px;
   }
 }
 </style>
@@ -133,56 +204,78 @@ footer {
 <body>
 
 <header>
-  <div class="spiral">🌀</div>
-  <h1>sinuosa</h1>
-  <div class="subtitle">
-    Books · Science · Thoughts · Curiosity
-  </div>
+  <a class="logo" href="#">sinuosa <span>🌀</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#books">Books</a>
+    <a href="#science">Science</a>
+    <a href="#cats">Cats</a>
+    <a href="#journal">Journal</a>
+    <a href="#curiosities">Curiosities</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#about">ABOUT</a>
-  <a href="#books">BOOKS</a>
-  <a href="#science">SCIENCE</a>
-  <a href="#journal">JOURNAL</a>
-</nav>
-
-<section class="intro" id="about">
-  <h2>A little world of my own.</h2>
-  <p>
-    A collection of things I love, things I learn,
-    thoughts I write and little wonders I discover.
-  </p>
-  <p>Welcome to Sinuosa. ♡</p>
+<section class="hero" id="about">
+  <div class="symbol">✳</div>
+  <h1>A little world of my own.</h1>
+  <p>BOOKS · SCIENCE · THOUGHTS · CURIOSITY</p>
+  <p class="welcome">Welcome to Sinuosa. ♡</p>
 </section>
+
+<h2 class="section-title">Explore my little world</h2>
 
 <section class="cards">
 
-  <div class="card" id="books">
-    <h3>♡ Books</h3>
-    <p>Stories, literature and little notes.</p>
-  </div>
+  <article class="card" id="books">
+    <div class="icon">⌑</div>
+    <div>
+      <h3>Books</h3>
+      <p>Stories, readings and little book notes.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </article>
 
-  <div class="card" id="science">
-    <h3>✧ Science</h3>
-    <p>Physics, questions and discoveries.</p>
-  </div>
+  <article class="card" id="science">
+    <div class="icon">⚛</div>
+    <div>
+      <h3>Science</h3>
+      <p>Physics, notes and discoveries.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </article>
 
-  <div class="card" id="journal">
-    <h3>☾ Journal</h3>
-    <p>Thoughts, words and everyday life.</p>
-  </div>
+  <article class="card" id="cats">
+    <div class="icon">♡</div>
+    <div>
+      <h3>Little Cat Corner</h3>
+      <p>A little corner for cats and their lovely world.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </article>
 
-  <div class="card">
-    <h3>∞ Curiosities</h3>
-    <p>Everything that makes me wonder.</p>
-  </div>
+  <article class="card" id="journal">
+    <div class="icon">✎</div>
+    <div>
+      <h3>Journal</h3>
+      <p>Thoughts, words and everyday life.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </article>
+
+  <article class="card" id="curiosities">
+    <div class="icon">✧</div>
+    <div>
+      <h3>Curiosities</h3>
+      <p>Everything that makes me wonder.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </article>
 
 </section>
 
 <footer>
-  Made with curiosity and a little love. 🌀
-  <p>© 2026 Sinuosa</p>
+  Made with curiosity and <span>love ♡</span>
+  <p>© 2026 Sinuosa 🌀</p>
 </footer>
 
 </body>
